@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Translator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Menu Toggle Button -->
+    <button class="menu-toggle" id="menuToggle">
+        <span class="cog-icon">⚙️</span>
+    </button>
+
+    <!-- Side Menu -->
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-header">
+            <h2>Menu</h2>
+            <button class="menu-close" id="menuClose">✕</button>
+        </div>
+        <nav class="menu-nav">
+            <button class="menu-item active" data-page="translate">
+                <span class="menu-icon">🌍</span>
+                <span>Translate</span>
+            </button>
+            <button class="menu-item" data-page="word-of-day">
+                <span class="menu-icon">📚</span>
+                <span>Word of the Day</span>
+            </button>
+            <button class="menu-item" data-page="saved-phrases">
+                <span class="menu-icon">💾</span>
+                <span>Saved Phrases</span>
+            </button>
+            <button class="menu-item" data-page="history">
+                <span class="menu-icon">📜</span>
+                <span>History</span>
+            </button>
+            <button class="menu-item" data-page="settings">
+                <span class="menu-icon">⚙️</span>
+                <span>Settings</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>💕 Our Translator</h1>
+            <p id="headerSubtitle">Our special space</p>
+        </div>
+
+        <!-- Language Toggle -->
+        <div class="language-toggle">
+            <div class="lang-option active" data-lang="en">
+                <span>🇬🇧</span>
+                <span id="langLabelEn">English</span>
+            </div>
+            <div class="lang-option" data-lang="ru">
+                <span>🇷🇺</span>
+                <span id="langLabelRu">Русский</span>
+            </div>
+        </div>
+
+        <!-- Page: Translate -->
+        <div class="page active" id="page-translate">
+            <div class="translator-card">
+                <!-- API Key Warning -->
+                <div class="api-warning hidden" id="apiWarning">
+                    <span>⚠️</span>
+                    <span id="apiWarningText">No API key found. Go to Settings to add your key.</span>
+                </div>
+
+                <div class="auto-detect-badge" id="autoDetectBadge">
+                    🌍 <span id="autoDetectText">Auto-detecting language...</span>
+                </div>
+
+                <button class="toggle-btn" id="contextToggleBtn">
+                    <span>⚙️</span>
+                    <span id="contextToggleText">Add context</span>
+                </button>
+
+                <div class="collapsible-section" id="contextSection">
+                    <div class="input-section">
+                        <label>
+                            <span id="contextLabel">Context (optional):</span>
+                        </label>
+                        <textarea 
+                            class="context-input" 
+                            id="contextInput" 
+                            placeholder="e.g., 'casual texting', 'formal email', 'romantic message'..."
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="input-section">
+                    <label>
+                        <span id="inputLabel">Type your message:</span>
+                        <span class="confidence-badge" id="confidenceBadge"></span>
+                    </label>
+                    <textarea id="inputText" placeholder="Enter text to translate..."></textarea>
+                </div>
+
+                <button class="translate-btn" id="translateBtn">
+                    ✨ <span id="translateBtnText">Translate</span>
+                </button>
+
+                <div class="error-message hidden" id="errorMessage"></div>
+
+                <div class="result-section hidden" id="resultSection">
+                    <div class="result-header">
+                        <div class="result-label" id="resultLabel">Translation:</div>
+                        <div class="detected-lang" id="detectedLang"></div>
+                    </div>
+                    <div class="result-text-wrapper">
+                        <div class="result-text" id="resultText"></div>
+                        <button class="speaker-btn" id="speakerBtn" title="Listen to translation">🔊</button>
+                    </div>
+                    <div class="button-group">
+                        <button class="copy-btn" id="copyBtn">
+                            <span>📋</span>
+                            <span id="copyBtnText">Copy</span>
+                        </button>
+                        <button class="reverse-btn" id="reverseBtn">
+                            <span>🔍</span>
+                            <span id="reverseBtnText">Check reverse translation</span>
+                        </button>
+                    </div>
+
+                    <div class="reverse-section hidden" id="reverseSection">
+                        <div class="reverse-label" id="reverseLabel">Reverse translation (to verify accuracy):</div>
+                        <div class="reverse-text" id="reverseText"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page: Word of the Day -->
+        <div class="page" id="page-word-of-day">
+            <div class="translator-card">
+                <h2 class="page-title" id="wodTitle">📚 Word of the Day + Learning</h2>
+                <button class="refresh-btn" id="refreshWord">🔄 <span id="refreshWordText">New Word</span></button>
+                
+                <div class="word-display" id="wordDisplay">
+                    <div class="word-loading">Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page: Saved Phrases -->
+        <div class="page" id="page-saved-phrases">
+            <div class="translator-card">
+                <h2 class="page-title" id="savedPhrasesTitle">💾 Saved Phrases</h2>
+                <div class="saved-phrases-list" id="savedPhrasesList">
+                    <div class="empty-state">No saved phrases yet. Save phrases from the translate page!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page: History -->
+        <div class="page" id="page-history">
+            <div class="translator-card">
+                <h2 class="page-title" id="historyTitle">📜 Translation History</h2>
+                <div class="history-list" id="historyList">
+                    <div class="empty-state">No translation history yet.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page: Settings -->
+        <div class="page" id="page-settings">
+            <div class="translator-card">
+                <h2 class="page-title" id="settingsTitle">⚙️ Settings</h2>
+                
+                <!-- API Key Section -->
+                <div class="settings-section">
+                    <h3 id="apiKeySettingTitle">🔑 API Key</h3>
+                    <input 
+                        type="password" 
+                        class="api-key-input" 
+                        id="apiKeySettings" 
+                        placeholder="Enter your Gemini API key here"
+                    >
+                    <div class="api-hint">
+                        <span id="apiHintText">Get your free API key from</span> 
+                        <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>
+                    </div>
+                </div>
+
+                <!-- Theme Selector -->
+                <div class="settings-section">
+                    <h3>🎨 Theme</h3>
+                    <div class="theme-grid" id="themeGrid">
+                        <!-- Theme cards will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- API Management -->
+                <div class="settings-section">
+                    <h3>🎛️ API Management</h3>
+                    <div class="api-modes-grid" id="apiModesGrid">
+                        <!-- API mode cards will be populated by JavaScript -->
+                    </div>
+                    <div class="budget-section">
+                        <div class="budget-input-group">
+                            <label for="monthlyBudget">💰 Monthly Budget ($)</label>
+                            <input type="number" id="monthlyBudget" min="1" max="100" step="1" value="10">
+                        </div>
+                        <div class="setting-item">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="toggleCostAlerts" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="setting-info">
+                                <span class="setting-name">Cost Alerts</span>
+                                <span class="setting-desc">Get friendly notifications about usage</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Default Context -->
+                <div class="settings-section">
+                    <h3 id="defaultContextTitle">💬 Default Context</h3>
+                    <textarea
+                        class="context-input"
+                        id="defaultContext"
+                        placeholder="e.g., 'casual texting between couple'"
+                    ></textarea>
+                    <p class="setting-desc" id="defaultContextDesc">This context will be automatically applied to all translations</p>
+                </div>
+
+                <!-- Toggle Settings -->
+                <div class="settings-section">
+                    <h3 id="featuresTitle">🎛️ Features</h3>
+                    
+                    <div class="setting-item">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="toggleConfidence" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <div class="setting-info">
+                            <span class="setting-name" id="settingConfidence">Show Confidence Indicator</span>
+                            <span class="setting-desc" id="settingConfidenceDesc">Display emoji showing translation confidence</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="toggleAutoReverse">
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <div class="setting-info">
+                            <span class="setting-name" id="settingAutoReverse">Auto Reverse Translation</span>
+                            <span class="setting-desc" id="settingAutoReverseDesc">Automatically show reverse translation</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="toggleHistory" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <div class="setting-info">
+                            <span class="setting-name" id="settingHistory">Save Translation History</span>
+                            <span class="setting-desc" id="settingHistoryDesc">Keep a log of your translations</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="toggleAnimations" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <div class="setting-info">
+                            <span class="setting-name" id="settingAnimations">Animation Effects</span>
+                            <span class="setting-desc" id="settingAnimationsDesc">Enable smooth transitions and animations</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JS files in order -->
+    <script src="config.js"></script>
+    <script src="storage.js"></script>
+    <script src="ui.js"></script>
+    <script src="translator.js"></script>
+    <script src="features.js"></script>
+    <script src="word-of-day.js"></script>
+    <script src="pages.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
